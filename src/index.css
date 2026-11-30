@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F7F9F8;
+  --color-surface: #FFFFFF;
+  --color-subtle: #EEF3F0;
+  --color-ink: #0F172A;
+  --color-muted: #475569;
+  --color-emerald-brand: #047857;
+  --color-emerald-brand-hover: #065F46;
+  --color-amber-brand: #D97706;
+  --color-navy-brand: #0F2942;
+  --color-border-hairline: #E2E8F0;
+
+  --font-cairo: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  --font-arabic-ui: "IBM Plex Sans Arabic", "IBM Plex Sans", sans-serif;
+  --font-english: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-canvas: #F7F9F8;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EEF3F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --brand-primary: #047857;
+  --brand-primary-hover: #065F46;
+  --brand-accent: #D97706;
+  --brand-navy: #0F2942;
+  --status-success: #16A34A;
+  --status-warning: #EA580C;
+  --status-danger: #DC2626;
+  --border-default: #E2E8F0;
+}
+
+/* Typography rules:
+   - Arabic: Cairo for headings/prominent titles, IBM Plex Sans Arabic for body/dashboards/forms/tables/labels
+   - English: IBM Plex Sans across all headings and body
+*/
+html[lang="ar"] body {
+  font-family: var(--font-arabic-ui);
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .font-heading {
+  font-family: var(--font-cairo);
+}
+
+html[lang="en"] body,
+html[lang="en"] h1,
+html[lang="en"] h2,
+html[lang="en"] h3,
+html[lang="en"] .font-heading {
+  font-family: var(--font-english);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
