@@ -6,6 +6,7 @@ import type { Opportunity } from '../../types/domain';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { Card, CardContent } from '../ui/Card';
+import { AnimatedProgressBar } from '../ui/Motion';
 import { VerificationBadge } from './VerificationBadge';
 
 interface OpportunityPreviewCardProps {
@@ -77,12 +78,7 @@ export const OpportunityPreviewCard: React.FC<OpportunityPreviewCardProps> = ({
               {opportunity.applicantsCount} / {opportunity.capacity} ({fillPct}%)
             </span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-[#EEF3F0]">
-            <div
-              className="h-full rounded-full bg-[#047857] transition-all"
-              style={{ width: `${fillPct}%` }}
-            />
-          </div>
+          <AnimatedProgressBar value={fillPct} trackClassName="h-2 w-full overflow-hidden rounded-full bg-[#EEF3F0]" />
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] pt-3">

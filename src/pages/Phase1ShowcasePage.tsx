@@ -24,7 +24,7 @@ import { Modal } from '../components/ui/Modal';
 import { Tabs, type TabOption } from '../components/ui/Tabs';
 import { useAppState } from '../context/AppStateContext';
 import { useI18n } from '../context/I18nContext';
-import { PHASE1_MINYA_DISTRIBUTION } from '../data/phase1ShowcaseData';
+import { computeMinyaDistribution } from '../data/seedData';
 import { MINYA_LOCATIONS, SPORTS_CATALOG } from '../data/taxonomy';
 import type { Athlete } from '../types/domain';
 
@@ -352,7 +352,7 @@ export const Phase1ShowcasePage: React.FC = () => {
               </h2>
             </CardHeader>
             <CardContent>
-              <DistributionBarChart rows={PHASE1_MINYA_DISTRIBUTION} />
+              <DistributionBarChart rows={computeMinyaDistribution(athletes)} />
             </CardContent>
           </Card>
 

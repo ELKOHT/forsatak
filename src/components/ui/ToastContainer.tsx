@@ -33,7 +33,7 @@ export const ToastContainer: React.FC = () => {
         return (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-start gap-3 rounded-2xl border p-3.5 shadow-lg ${style.border}`}
+            className={`pointer-events-auto flex items-start gap-3 rounded-2xl border p-3.5 shadow-lg animate-scale-in ${style.border}`}
           >
             <span className="mt-0.5 shrink-0">{style.icon}</span>
             <div className="flex-1 text-start">

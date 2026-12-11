@@ -18,7 +18,7 @@ export const Card: React.FC<CardProps> = ({
         elevated ? 'shadow-[0_4px_20px_-2px_rgba(15,23,42,0.06)]' : 'shadow-xs'
       } ${
         interactive
-          ? 'transition-all duration-200 hover:border-[#047857]/35 hover:shadow-[0_10px_28px_-4px_rgba(4,120,87,0.1)]'
+          ? 'transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-[#047857]/40 hover:shadow-[0_14px_30px_-6px_rgba(15,41,66,0.12)]'
           : ''
       } ${className}`}
       {...rest}

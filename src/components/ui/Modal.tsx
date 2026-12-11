@@ -33,13 +33,13 @@ export const Modal: React.FC<ModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/50 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/55 p-4 backdrop-blur-[3px] animate-fade-in"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className={`w-full ${maxWidthClass} rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl overflow-hidden`}
+        className={`w-full ${maxWidthClass} rounded-2xl border border-[#E2E8F0] bg-white shadow-2xl overflow-hidden animate-scale-in`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#E2E8F0] px-5 py-4">

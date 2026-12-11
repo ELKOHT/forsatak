@@ -68,6 +68,15 @@ export interface PhysicalBenchmarks {
   enduranceScore?: number;
 }
 
+export interface HighlightClip {
+  id: string;
+  title: BilingualText;
+  duration: string;
+  dateISO: string;
+  category: BilingualText;
+  description: BilingualText;
+}
+
 export interface Athlete {
   id: string;
   fullName: BilingualText;
@@ -80,12 +89,14 @@ export interface Athlete {
   position: BilingualText;
   dominantSide: 'right' | 'left' | 'both';
   clubOrCenter: BilingualText;
+  clubId?: string;
   bio: BilingualText;
   verificationTier: VerificationTier;
   overallRating: number;
   skills: SkillMetrics;
   benchmarks: PhysicalBenchmarks;
   highlightsCount: number;
+  highlights: HighlightClip[];
   profileViews: number;
   /** Sensitive fields strictly protected for minors (<18) */
   privateContactPhone: string;
@@ -106,12 +117,14 @@ export interface VisibleAthleteView {
   position: BilingualText;
   dominantSide: 'right' | 'left' | 'both';
   clubOrCenter: BilingualText;
+  clubId?: string;
   bio: BilingualText;
   verificationTier: VerificationTier;
   overallRating: number;
   skills: SkillMetrics;
   benchmarks: PhysicalBenchmarks;
   highlightsCount: number;
+  highlights: HighlightClip[];
   profileViews: number;
   contactVisibility: 'hidden_minor' | 'mediated_only' | 'visible';
   contactValue: string | null;
@@ -120,22 +133,118 @@ export interface VisibleAthleteView {
   addressVisibility: 'markaz_only' | 'full';
 }
 
+export interface Club {
+  id: string;
+  name: BilingualText;
+  type: 'club' | 'academy' | 'youth_center';
+  locationId: MinyaLocationId;
+  verified: boolean;
+  foundedYear: number;
+  sports: SportId[];
+  description: BilingualText;
+  facilities: BilingualText[];
+  coachesCount: number;
+  coaches: {
+    name: BilingualText;
+    role: BilingualText;
+    verified: boolean;
+  }[];
+  address: BilingualText;
+}
+
 export type OpportunityStatus = 'open' | 'closing_soon' | 'closed';
 
 export interface Opportunity {
   id: string;
+  clubId: string;
   title: BilingualText;
   clubName: BilingualText;
   sportId: SportId;
   locationId: MinyaLocationId;
   venue: BilingualText;
   ageCategories: AgeCategory[];
+  targetPositions: BilingualText;
   dateISO: string;
+  timeLabel: BilingualText;
   capacity: number;
   applicantsCount: number;
   requiredVerification: VerificationTier;
   status: OpportunityStatus;
   description: BilingualText;
+  requirements: BilingualText[];
+}
+
+export type PerformanceLevel = 'developing' | 'competitive' | 'elite';
+
+export interface EvaluationCategories {
+  technical: number;
+  physical: number;
+  tactical: number;
+  mental: number;
+  sportSpecific: number;
+}
+
+export interface Evaluation {
+  id: string;
+  athleteId: string;
+  evaluatorName: BilingualText;
+  evaluatorRole: 'coach' | 'scout';
+  evaluatorOrg: BilingualText;
+  dateISO: string;
+  overallScore: number;
+  skills: SkillMetrics;
+  summary: BilingualText;
+  verifiedBadgeIssued: boolean;
+  categories?: EvaluationCategories;
+  performanceLevel?: PerformanceLevel;
+  strengths?: BilingualText[];
+  improvementAreas?: BilingualText[];
+  recommendations?: BilingualText[];
+}
+
+export type ApplicationStatus =
+  | 'pending'
+  | 'shortlisted'
+  | 'invited'
+  | 'info_requested'
+  | 'accepted'
+  | 'rejected';
+
+export interface TrialApplication {
+  id: string;
+  opportunityId: string;
+  athleteId: string;
+  athleteName: BilingualText;
+  position: string;
+  guardianConsentConfirmed: boolean;
+  note: string;
+  clubFeedback?: string;
+  status: ApplicationStatus;
+  submittedAtISO: string;
+}
+
+export interface OutreachRequest {
+  id: string;
+  athleteId: string;
+  senderRole: UserRole;
+  senderName: string;
+  requestType: 'trial_invite' | 'guardian_contact';
+  message: string;
+  mediatedViaGuardian: boolean;
+  createdAtISO: string;
+  status: 'awaiting_guardian' | 'delivered' | 'accepted' | 'declined';
+}
+
+export interface ScoutNoteEntry {
+  note: string;
+  updatedAtISO: string;
+}
+
+export interface AthleteAccountSettings {
+  evaluationAlerts: boolean;
+  trialAlerts: boolean;
+  publicPassportEnabled: boolean;
+  guardianApprovalRequired: boolean;
 }
 
 export type NotificationCategory = 'evaluation' | 'trial' | 'verification' | 'safety';
@@ -162,4 +271,75 @@ export interface PrototypePersonaInfo {
   userId: string;
   name: BilingualText;
   subtitle: BilingualText;
+}
+
+export interface AthleteAchievement {
+  id: string;
+  title: BilingualText;
+  competition: BilingualText;
+  year: number;
+  tier: 'gold' | 'silver' | 'badge';
+}
+
+export interface PerformanceMilestone {
+  period: BilingualText;
+  overall: number;
+  physical: number;
+  technical: number;
+  note: BilingualText;
+}
+
+export interface SavedFilterPreset {
+  id: string;
+  label: string;
+  queryString: string;
+  createdAtISO: string;
+}
+
+export interface RegisteredDemoAccount {
+  role: Exclude<UserRole, 'visitor'>;
+  fullName: string;
+  emailOrPhone: string;
+  locationId: MinyaLocationId;
+  sportId: SportId;
+  birthYear?: number;
+  createdAtISO: string;
+}
+
+export interface VerificationRequest {
+  id: string;
+  entityType: 'club' | 'coach';
+  entityId: string;
+  entityName: BilingualText;
+  orgName: BilingualText;
+  locationId: MinyaLocationId;
+  submittedAtISO: string;
+  documentsSummary: BilingualText;
+  status: 'pending' | 'approved' | 'rejected';
+  reviewerNote?: string;
+}
+
+export interface SafetyModerationReport {
+  id: string;
+  category: 'minor_privacy' | 'content_profile' | 'content_video';
+  targetType: 'athlete' | 'clip';
+  targetId: string;
+  targetLabel: BilingualText;
+  reporterRole: BilingualText;
+  reason: BilingualText;
+  guardianConsentStatus: 'verified' | 'pending' | 'flagged';
+  createdAtISO: string;
+  status: 'open' | 'resolved' | 'dismissed';
+  actionTaken?: BilingualText;
+}
+
+export type ManagedUserStatus = 'active' | 'review' | 'suspended';
+
+export interface AdminActivityLog {
+  id: string;
+  actorName: BilingualText;
+  actionTitle: BilingualText;
+  targetLabel: BilingualText;
+  createdAtISO: string;
+  tone: 'emerald' | 'amber' | 'navy' | 'danger';
 }

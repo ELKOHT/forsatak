@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Award, Bell, Calendar, CheckCheck, ShieldCheck, X } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useAppState } from '../../context/AppStateContext';
 import { useI18n } from '../../context/I18nContext';
-import type { NotificationCategory } from '../../types/domain';
+import type { NotificationCategory, NotificationItem } from '../../types/domain';
 import { Button } from '../ui/Button';
 
 interface NotificationDrawerProps {
@@ -22,17 +23,31 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ open, on
   const { notifications, unreadCount, markNotificationRead, markAllNotificationsRead } =
     useAppState();
   const [filter, setFilter] = useState<'all' | NotificationCategory>('all');
+  const navigate = useNavigate();
 
   if (!open) return null;
 
   const filtered =
     filter === 'all' ? notifications : notifications.filter((n) => n.category === filter);
 
+  const handleNotificationClick = (item: NotificationItem) => {
+    markNotificationRead(item.id);
+    if (item.targetPath) {
+      navigate(item.targetPath);
+      onClose();
+    }
+  };
+
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-[#0F172A]/40 backdrop-blur-[1px]" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-[#0F172A]/45 backdrop-blur-[2px] animate-fade-in"
+      onClick={onClose}
+    >
       <aside
         className={`flex h-full w-full max-w-md flex-col bg-white shadow-2xl ${
-          isRTL ? 'border-e border-[#E2E8F0]' : 'border-s border-[#E2E8F0]'
+          isRTL
+            ? 'border-e border-[#E2E8F0] animate-drawer-rtl'
+            : 'border-s border-[#E2E8F0] animate-drawer-ltr'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
@@ -84,8 +99,8 @@ export const NotificationDrawer: React.FC<NotificationDrawerProps> = ({ open, on
               <button
                 key={item.id}
                 type="button"
-                onClick={() => markNotificationRead(item.id)}
-                className={`flex w-full items-start gap-3 rounded-2xl border p-3.5 text-start transition-colors cursor-pointer ${
+                onClick={() => handleNotificationClick(item)}
+                className={`flex w-full items-start gap-3 rounded-2xl border p-3.5 text-start transition-colors cursor-pointer hover:border-[#047857]/40 ${
                   item.read
                     ? 'border-[#E2E8F0] bg-white'
                     : 'border-[#047857]/25 bg-[#047857]/[0.04]'

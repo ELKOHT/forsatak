@@ -1,6 +1,7 @@
 import React from 'react';
 import { useI18n } from '../../context/I18nContext';
 import { MINYA_LOCATION_MAP } from '../../data/taxonomy';
+import { useInView, usePrefersReducedMotion } from '../../hooks/useMotion';
 import type { MinyaLocationId } from '../../types/domain';
 import { Badge } from '../ui/Badge';
 
@@ -16,11 +17,13 @@ interface DistributionBarChartProps {
 
 export const DistributionBarChart: React.FC<DistributionBarChartProps> = ({ rows }) => {
   const { t, pick } = useI18n();
+  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.15 });
+  const reduced = usePrefersReducedMotion();
   const maxVal = Math.max(...rows.map((r) => r.athletesCount), 1);
 
   return (
-    <div className="space-y-2.5">
-      {rows.map((row) => {
+    <div ref={ref} className="space-y-2.5">
+      {rows.map((row, idx) => {
         const loc = MINYA_LOCATION_MAP[row.locationId];
         const totalWidthPct = Math.round((row.athletesCount / maxVal) * 100);
         const footballPct = Math.round((row.footballCount / row.athletesCount) * 100);
@@ -39,16 +42,19 @@ export const DistributionBarChart: React.FC<DistributionBarChartProps> = ({ rows
                 {row.athletesCount} ({footballPct}% ⚽)
               </span>
             </div>
-            <svg viewBox="0 0 100 6" preserveAspectRatio="none" className="h-2.5 w-full rounded-full bg-[#EEF3F0]">
-              <rect
-                x="0"
-                y="0"
-                width={totalWidthPct}
-                height="6"
-                rx="3"
-                fill={loc.type === 'markaz' ? '#047857' : '#0F2942'}
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EEF3F0]">
+              <div
+                style={{
+                  width: inView || reduced ? `${totalWidthPct}%` : '0%',
+                  transitionDelay: reduced ? '0ms' : `${idx * 45}ms`,
+                }}
+                className={`h-full rounded-full transition-[width] duration-700 ease-out ${
+                  loc.type === 'markaz'
+                    ? 'bg-gradient-to-r from-[#047857] to-[#10B981]'
+                    : 'bg-gradient-to-r from-[#0F2942] to-[#1D4ED8]'
+                }`}
               />
-            </svg>
+            </div>
           </div>
         );
       })}

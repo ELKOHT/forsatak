@@ -1,9 +1,5 @@
 import type { Athlete, Language, UserRole, VisibleAthleteView } from '../types/domain';
 
-/**
- * Formats a full name into First Name + Initial (e.g., "عمر خ." / "Omar K.")
- * when protecting minor identities in public or unverified contexts.
- */
 function maskMinorName(fullName: string): string {
   const parts = fullName.trim().split(/\s+/);
   if (parts.length <= 1) return parts[0] || '';
@@ -65,12 +61,14 @@ export function getVisibleAthleteData(
     position: athlete.position,
     dominantSide: athlete.dominantSide,
     clubOrCenter: athlete.clubOrCenter,
+    clubId: athlete.clubId,
     bio: athlete.bio,
     verificationTier: athlete.verificationTier,
     overallRating: athlete.overallRating,
     skills: athlete.skills,
     benchmarks: athlete.benchmarks,
     highlightsCount: athlete.highlightsCount,
+    highlights: athlete.highlights,
     profileViews: athlete.profileViews,
     contactVisibility,
     contactValue,

@@ -1,32 +1,33 @@
-# React + TypeScript + Vite
+# فرصتك | ForSaktak
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**ForSaktak** is a bilingual (Arabic RTL / English LTR) youth sports talent discovery and development web prototype built for **Minya Governorate**, Egypt.
 
-Currently, two official plugins are available:
+## Key Features
+- **Public Website & Talent Discovery**: Animated landing page, About / How It Works, Minor Protection & Safety Charter, Clubs & Trials directories, and multi-filter Talent Discovery across 7 sports and Minya's 2 cities + 9 administrative centers.
+- **Digital Sports Passport**: Shareable athletic credential with 6-axis skill breakdown, physical benchmarks, recorded achievements, and performance progression chart.
+- **Role-Based Dashboards (Client-Side Prototype)**:
+  - **Athlete**: Profile & combine editor, simulated highlight upload, evaluation insights, trial applications, and incoming scout invitation responses.
+  - **Scout**: Shortlists, private notes, side-by-side radar comparison, scout evaluations, and safe trial invitations.
+  - **Coach**: Squad roster, coach verification endorsements, and structured Evaluation Studio.
+  - **Club / Academy**: Club profile editor, trial creation/management, applicant screening workflow, and watchlist.
+  - **Platform Admin**: Verification center, `<18` minor protection & content moderation audits, user directory, and trial oversight.
+- **Scouty Assistant**: Role-aware interactive prototype assistant connected to local mock data (simulated guidance, not real AI).
+- **Privacy by Design**: Strict `<18` minor data masking and guardian-mediated outreach workflows persisted locally via `localStorage`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
+- **Vite** + **React 19** + **TypeScript** + **Tailwind CSS v4**
+- **React Router (`HashRouter`)** + **Lucide Icons**
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Run Locally
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Build Static Output
+```bash
+npm run lint
+npm run build
+```
+
+> **Note**: This is a fully static client-side frontend prototype using simulated mock data and browser `localStorage` with no live backend, real authentication, or real AI outputs.

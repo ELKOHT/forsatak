@@ -1,5 +1,6 @@
 import React from 'react';
 import { useI18n } from '../../context/I18nContext';
+import { useInView, usePrefersReducedMotion } from '../../hooks/useMotion';
 import type { SkillMetrics } from '../../types/domain';
 
 interface SkillRadarChartProps {
@@ -34,21 +35,25 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
   size = 300,
 }) => {
   const { t } = useI18n();
+  const { ref, inView } = useInView<HTMLDivElement>({ threshold: 0.2 });
+  const reduced = usePrefersReducedMotion();
   const cx = size / 2;
   const cy = size / 2;
   const maxRadius = size * 0.31;
   const rings = [20, 40, 60, 80, 100];
 
-  const getPolygonPoints = (data: SkillMetrics) =>
+  const getPolygonPoints = (data: SkillMetrics, scale = 1) =>
     AXES.map((axis, idx) => {
       const angle = (Math.PI * 2 * idx) / AXES.length - Math.PI / 2;
-      const ratio = Math.max(0, Math.min(100, data[axis])) / 100;
+      const ratio = (Math.max(0, Math.min(100, data[axis])) / 100) * scale;
       const pt = polarToCartesian(cx, cy, maxRadius * ratio, angle);
       return `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`;
     }).join(' ');
 
+  const animScale = inView || reduced ? 1 : 0.15;
+
   return (
-    <div className="flex flex-col items-center gap-3">
+    <div ref={ref} className="flex flex-col items-center gap-3">
       <svg
         viewBox={`0 0 ${size} ${size}`}
         className="w-full max-w-[320px] overflow-visible"
@@ -108,28 +113,30 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
         {/* Comparison overlay */}
         {compareSkills && (
           <polygon
-            points={getPolygonPoints(compareSkills)}
+            points={getPolygonPoints(compareSkills, animScale)}
             fill="#D97706"
             fillOpacity={0.18}
             stroke="#D97706"
             strokeWidth={2}
             strokeDasharray="4 3"
+            className="transition-all duration-700 ease-out"
           />
         )}
 
         {/* Primary athlete polygon */}
         <polygon
-          points={getPolygonPoints(skills)}
+          points={getPolygonPoints(skills, animScale)}
           fill="#047857"
           fillOpacity={0.22}
           stroke="#047857"
           strokeWidth={2.5}
+          className="transition-all duration-700 ease-out"
         />
 
         {/* Vertex dots */}
         {AXES.map((axis, idx) => {
           const angle = (Math.PI * 2 * idx) / AXES.length - Math.PI / 2;
-          const ratio = Math.max(0, Math.min(100, skills[axis])) / 100;
+          const ratio = (Math.max(0, Math.min(100, skills[axis])) / 100) * animScale;
           const pt = polarToCartesian(cx, cy, maxRadius * ratio, angle);
           return (
             <circle
@@ -140,6 +147,7 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({
               fill="#047857"
               stroke="#FFFFFF"
               strokeWidth={1.5}
+              className="transition-all duration-700 ease-out"
             />
           );
         })}

@@ -10,6 +10,8 @@
   --color-emerald-brand-hover: #065F46;
   --color-amber-brand: #D97706;
   --color-navy-brand: #0F2942;
+  --color-blue-brand: #1D4ED8;
+  --color-sky-brand: #0EA5E9;
   --color-border-hairline: #E2E8F0;
 
   --font-cairo: "Cairo", "IBM Plex Sans Arabic", sans-serif;
@@ -27,6 +29,7 @@
   --brand-primary-hover: #065F46;
   --brand-accent: #D97706;
   --brand-navy: #0F2942;
+  --brand-blue: #1D4ED8;
   --status-success: #16A34A;
   --status-warning: #EA580C;
   --status-danger: #DC2626;
@@ -37,6 +40,10 @@
    - Arabic: Cairo for headings/prominent titles, IBM Plex Sans Arabic for body/dashboards/forms/tables/labels
    - English: IBM Plex Sans across all headings and body
 */
+html {
+  scroll-behavior: smooth;
+}
+
 html[lang="ar"] body {
   font-family: var(--font-arabic-ui);
 }
@@ -58,6 +65,182 @@ html[lang="en"] .font-heading {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Keyframes for Phase 2 Sports-Tech Animations */
+@keyframes fskPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fskFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes fskFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+
+@keyframes fskPulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes fskShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes fskScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fskSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fskDrawerSlideEnd {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fskDrawerSlideStart {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fskHeartPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.28);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fskFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-page-enter {
+  animation: fskPageEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-slow {
+  animation: fskFloatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: fskFloatReverse 7.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: fskPulseGlow 5.5s ease-in-out infinite;
+}
+
+.animate-scale-in {
+  animation: fskScaleIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-down {
+  animation: fskSlideDown 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fskFadeIn 0.22s ease-out both;
+}
+
+.animate-drawer-rtl {
+  animation: fskDrawerSlideStart 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-ltr {
+  animation: fskDrawerSlideEnd 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-heart-pop {
+  animation: fskHeartPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
+  background-size: 200% 100%;
+  animation: fskShimmer 1.4s ease-in-out infinite;
+}
+
+/* Respect reduced-motion accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Subtle custom scrollbar */
